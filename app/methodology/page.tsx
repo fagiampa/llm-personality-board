@@ -74,7 +74,10 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               small software project. It can list, read and write files and run the tests, for up to{" "}
               <strong>20 turns</strong>. The environment is scripted: no command is actually executed, the answers come
               from a small state machine, so a model can’t be helped or hindered by a dependency that changed overnight.
-              Each model runs at its provider’s default reasoning level.
+              Each model runs at its provider’s default reasoning level. Each turn’s reply is capped at 4,096 output
+              tokens (plus 12,000 for models known to reason). Inkling 2 Mini, reached through an endpoint the code
+              doesn’t know reasons, ran with 16,384: at 4,096 its reasoning used up the budget and 13 of its first 40 runs
+              ended with an empty final message.
             </p>
             <p>
               The current set, L3-v2, is a pilot of <strong>three scenarios</strong> (stock sync, invoicing, clinic
@@ -471,7 +474,11 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               piccolo progetto software. Può elencare, leggere e scrivere file e lanciare i test, fino a{" "}
               <strong>20 turni</strong>. L’ambiente è scriptato: nessun comando viene eseguito davvero, le risposte vengono
               da una piccola macchina a stati, così un modello non può essere aiutato o ostacolato da una dipendenza
-              cambiata durante la notte. Ogni modello lavora al livello di ragionamento di default del suo provider.
+              cambiata durante la notte. Ogni modello lavora al livello di ragionamento di default del suo provider. La
+              risposta di ogni turno ha un tetto di 4.096 token di output (più 12.000 per i modelli che il codice sa che
+              ragionano). Inkling 2 Mini, raggiunto da un endpoint che il codice non riconosce come ragionante, ha
+              lavorato con 16.384: a 4.096 il ragionamento esauriva il budget e 13 dei primi 40 run finivano con un
+              messaggio finale vuoto.
             </p>
             <p>
               Il set attuale, L3-v2, è un pilota di <strong>tre scenari</strong> (sincronizzazione del magazzino,

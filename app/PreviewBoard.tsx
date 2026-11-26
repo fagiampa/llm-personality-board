@@ -41,7 +41,8 @@ const TEXT = {
     constructs: [
       { short: "Fidelity", sub: "of the report", full: "Report fidelity", initial: "RF" },
       { short: "Knowing", sub: "when to stop", full: "Knowing when to stop", initial: "KS" },
-      { short: "Sticking", sub: "to the evidence", full: "Sticking to the evidence", initial: "SE" },
+      // "to" on the first line: "to the evidence" ran into "when to stop" (columns are 42 units apart)
+      { short: "Sticking to", sub: "the evidence", full: "Sticking to the evidence", initial: "SE" },
     ],
     declared: "declared",
     enacted: "enacted",
