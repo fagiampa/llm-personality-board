@@ -509,7 +509,12 @@ from here instead of hardcoding a domain. `lib/seo.ts`'s `buildMetadata()`
 is used by every page's `generateMetadata()` for consistent
 canonical/Open Graph/Twitter card fields. `app/opengraph-image.tsx` and
 `app/icon.svg`/`favicon.ico`/`apple-icon.png` are the social preview image
-and favicon set (Next.js picks them up under `app/` by convention).
+and favicon set (Next.js picks them up under `app/` by convention). Since
+2026-11-26 they all show `C:\Fabio\logo_ai_personality.jpeg` (gold
+four-point star with a head silhouette on navy): icon.svg is a hand-fitted
+vector redraw (star by 4-fold symmetry from one measured edge, 0.38% pixel
+mismatch vs the JPEG); apple-icon.png (180px) and favicon.ico (PNG entries
+at 16/32/48) are resized from the JPEG.
 
 Title/meta description copy is built around reasoned candidate keywords
 (no real search-volume data — no keyword tool access), not verified market
