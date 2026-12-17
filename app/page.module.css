@@ -22,6 +22,29 @@
   text-wrap: balance;
 }
 
+/* Home: one per rail (open weights, then API only), heading above its board. */
+.group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.groupHeading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0;
+  /* in line with the cards, past the 34px arrow and its 10px gap */
+  padding-left: 44px;
+  color: oklch(35% 0.02 75);
+}
+
+@media (max-width: 560px) {
+  .groupHeading {
+    padding-left: 30px;
+  }
+}
+
 .board {
   display: grid;
   gap: 12px;

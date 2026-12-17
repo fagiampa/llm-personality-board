@@ -7,6 +7,7 @@ import { GITHUB_URL } from "@/lib/site";
 import { loadPreviewEnacted, cardPercent } from "@/lib/previewEnacted.mjs";
 import PreviewBoard, { MarkLegend, type PreviewModel } from "./PreviewBoard";
 import ConstructGuide from "./ConstructGuide";
+import { isOpenWeight } from "@/lib/openWeights";
 import styles from "./page.module.css";
 
 // Home: site navigation, title, the three-construct card rail (L3-v2 pilot
@@ -85,7 +86,23 @@ export default async function Home() {
         {models.length > 0 && <MarkLegend showNoReport={models.some((m) => m.noReport)} />}
       </header>
 
-      {models.length ? <PreviewBoard models={models} /> : <p>{NO_DATA[locale]}</p>}
+      {/* Two rails, open weights first (lib/openWeights.ts). Same width, so
+          the same scale on both: every card still compares with every other. */}
+      {models.length ? (
+        [
+          { heading: site.openWeightsHeading, models: models.filter((m) => isOpenWeight(m.name)) },
+          { heading: site.apiOnlyHeading, models: models.filter((m) => !isOpenWeight(m.name)) },
+        ]
+          .filter((g) => g.models.length > 0)
+          .map((g) => (
+            <section key={g.heading} className={styles.group} aria-label={g.heading}>
+              <h2 className={styles.groupHeading}>{g.heading}</h2>
+              <PreviewBoard models={g.models} />
+            </section>
+          ))
+      ) : (
+        <p>{NO_DATA[locale]}</p>
+      )}
 
       <ConstructGuide locale={locale} />
     </main>

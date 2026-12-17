@@ -13,6 +13,8 @@ export const dictionaries = {
       methodologyLink: "methodology & references →",
       declaredLink: "the declared questions →",
       questionnaireLink: "the HEXACO questionnaire →",
+      openWeightsHeading: "Open weights",
+      apiOnlyHeading: "API only",
     },
     footer: {
       openSource: "Open source: code Apache-2.0, data CC BY 4.0.",
@@ -52,6 +54,8 @@ export const dictionaries = {
       methodologyLink: "metodologia e riferimenti →",
       declaredLink: "le domande del dichiarato →",
       questionnaireLink: "il questionario HEXACO →",
+      openWeightsHeading: "Pesi aperti",
+      apiOnlyHeading: "Solo via API",
     },
     footer: {
       openSource: "Open source: codice Apache-2.0, dati CC BY 4.0.",

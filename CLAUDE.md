@@ -586,6 +586,13 @@ research.
 
 ## Cards and the shared scale (`app/PreviewBoard.tsx`)
 
+Since 2026-12-17 the home shows two rails, one `PreviewBoard` each, per
+direct instruction: open weights first, then API only. The split is by
+whether the weights are public, not by how the model was reached
+(`lib/openWeights.ts`, keyed on `model_version`; an unlisted version counts
+as API only). Both rails have the same width, so the same scale. While a deck
+is open, only its own rail fits to the window's height.
+
 One card per model family, alphabetical by default (rule 5), reorderable by
 its grip; a family with several versions is a deck that opens as a vertical
 column crossing the row. Two views per card: one vertical column per
