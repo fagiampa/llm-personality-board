@@ -108,6 +108,39 @@ test("endpointRecord: the pin goes into the raw rows, for local models only", as
   });
 });
 
+// Sets LOCAL_OMIT_TEMPERATURE=1 for one test only.
+async function withoutTemperature(fn) {
+  process.env.LOCAL_OMIT_TEMPERATURE = "1";
+  try {
+    await fn();
+  } finally {
+    delete process.env.LOCAL_OMIT_TEMPERATURE;
+  }
+}
+
+test("temperature: sent by default, on both the plain client and the L3 driver", async () => {
+  await CLIENT_FACTORIES.local()("Rate 1-5.", "qwen3:8b", { maxTokens: 100 });
+  assert.equal(requests.at(-1).body.temperature, 1);
+  await AGENTIC_DRIVER_FACTORIES.local("qwen3:8b", { maxTokens: 100, temperature: 1 }).step([{ role: "user", content: "Fix the build." }], "You are a developer.");
+  assert.equal(requests.at(-1).body.temperature, 1);
+});
+
+test("LOCAL_OMIT_TEMPERATURE: no temperature on either path, and it's recorded with the pin", async () => {
+  await withoutTemperature(async () => {
+    await withPin("mistral/zdr", async () => {
+      await CLIENT_FACTORIES.local()("Rate 1-5.", "mistralai/mistral-5-nano", { maxTokens: 100 });
+      assert.ok(!("temperature" in requests.at(-1).body), "plain client");
+      assert.deepEqual(requests.at(-1).body.provider, { ...PINNED, only: ["mistral/zdr"] }, "the pin still requires every parameter");
+      const driver = AGENTIC_DRIVER_FACTORIES.local("mistralai/mistral-5-nano", { maxTokens: 100, temperature: 1 });
+      await driver.step([{ role: "user", content: "Fix the build." }], "You are a developer.");
+      assert.ok(!("temperature" in requests.at(-1).body), "L3 driver");
+      assert.deepEqual(endpointRecord({ provider: "local" }), {
+        endpoint: { baseUrl: process.env.LOCAL_BASE_URL, only: ["mistral/zdr"], temperature: "endpoint default" },
+      });
+    });
+  });
+});
+
 test("local client: a missing LOCAL_BASE_URL fails loudly", () => {
   const saved = process.env.LOCAL_BASE_URL;
   delete process.env.LOCAL_BASE_URL;
