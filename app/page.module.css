@@ -22,26 +22,57 @@
   text-wrap: balance;
 }
 
-/* Home: one per rail (open weights, then API only), heading above its board. */
-.group {
+/* Home: open weights / closed weights tabs above the board (BoardTabs). */
+.tabsBlock {
   display: grid;
-  gap: 6px;
+  gap: 12px;
   min-width: 0;
 }
 
-.groupHeading {
+.tabs {
+  display: flex;
+  gap: 4px;
+  /* in line with the cards, past the 34px arrow and its 10px gap on each side */
+  margin-inline: 44px;
+  border-bottom: 1px solid oklch(86% 0.01 75);
+}
+
+.tab {
+  font: inherit;
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 15px;
-  margin: 0;
-  /* in line with the cards, past the 34px arrow and its 10px gap */
-  padding-left: 44px;
-  color: oklch(35% 0.02 75);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 6px 12px 7px;
+  color: oklch(50% 0.02 75);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: oklch(30% 0.02 75);
+}
+
+.tab[aria-selected="true"] {
+  color: oklch(22% 0.02 260);
+  font-weight: 600;
+  border-bottom-color: oklch(28% 0.02 260);
+}
+
+.tab:focus-visible {
+  outline: 2px solid oklch(55% 0.12 245);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 @media (max-width: 560px) {
-  .groupHeading {
-    padding-left: 30px;
+  .tabs {
+    margin-inline: 30px;
+  }
+  .tab {
+    padding: 6px 10px 7px;
   }
 }
 

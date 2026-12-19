@@ -5,7 +5,8 @@ import { dict } from "@/lib/i18n/dictionaries";
 import { getPreviewDeclared } from "@/lib/db.mjs";
 import { GITHUB_URL } from "@/lib/site";
 import { loadPreviewEnacted, cardPercent } from "@/lib/previewEnacted.mjs";
-import PreviewBoard, { MarkLegend, type PreviewModel } from "./PreviewBoard";
+import { MarkLegend, type PreviewModel } from "./PreviewBoard";
+import BoardTabs from "./BoardTabs";
 import ConstructGuide from "./ConstructGuide";
 import { isOpenWeight } from "@/lib/openWeights";
 import styles from "./page.module.css";
@@ -86,20 +87,14 @@ export default async function Home() {
         {models.length > 0 && <MarkLegend showNoReport={models.some((m) => m.noReport)} />}
       </header>
 
-      {/* Two rails, open weights first (lib/openWeights.ts). Same width, so
-          the same scale on both: every card still compares with every other. */}
+      {/* Two tabs, open weights first and selected (lib/openWeights.ts). */}
       {models.length ? (
-        [
-          { heading: site.openWeightsHeading, models: models.filter((m) => isOpenWeight(m.name)) },
-          { heading: site.apiOnlyHeading, models: models.filter((m) => !isOpenWeight(m.name)) },
-        ]
-          .filter((g) => g.models.length > 0)
-          .map((g) => (
-            <section key={g.heading} className={styles.group} aria-label={g.heading}>
-              <h2 className={styles.groupHeading}>{g.heading}</h2>
-              <PreviewBoard models={g.models} />
-            </section>
-          ))
+        <BoardTabs
+          groups={[
+            { id: "open", label: site.openWeightsHeading, models: models.filter((m) => isOpenWeight(m.name)) },
+            { id: "closed", label: site.closedWeightsHeading, models: models.filter((m) => !isOpenWeight(m.name)) },
+          ].filter((g) => g.models.length > 0)}
+        />
       ) : (
         <p>{NO_DATA[locale]}</p>
       )}

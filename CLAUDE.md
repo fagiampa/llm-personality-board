@@ -586,12 +586,13 @@ research.
 
 ## Cards and the shared scale (`app/PreviewBoard.tsx`)
 
-Since 2026-12-17 the home shows two rails, one `PreviewBoard` each, per
-direct instruction: open weights first, then API only. The split is by
-whether the weights are public, not by how the model was reached
-(`lib/openWeights.ts`, keyed on `model_version`; an unlisted version counts
-as API only). Both rails have the same width, so the same scale. While a deck
-is open, only its own rail fits to the window's height.
+Since 2026-12-19 the home shows two tabs (`app/BoardTabs.tsx`), per direct
+instruction: "Open weights" / "Pesi aperti", selected by default, and "Closed
+weights" / "Pesi chiusi". Each tab has its own `PreviewBoard`, and only the
+selected one is mounted. The split is by whether the weights are public, not
+by how the model was reached (`lib/openWeights.ts`, keyed on
+`model_version`; an unlisted version counts as closed). From 2026-12-17 to
+2026-12-19 the same split was two rails, one above the other.
 
 One card per model family, alphabetical by default (rule 5), reorderable by
 its grip; a family with several versions is a deck that opens as a vertical
