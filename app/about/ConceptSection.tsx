@@ -348,7 +348,7 @@ const TEXT: Record<Locale, Text> = {
         </>,
         <>
           I numeri sono preliminari e dichiarati con i loro limiti: tre coppie di scenari, al massimo 15 run per comportamento, un
-          set non ancora congelato; ogni modello al suo livello di ragionamento di default. Quattro modelli su quattordici
+          set non ancora congelato; ogni modello al suo livello di ragionamento di default. Quattro modelli su quindici
           arrivano a 100 su tutte e tre le colonne: in cima lo strumento satura, e servono scenari più difficili. Il
           giudice è stato confrontato alla cieca con un solo valutatore umano (κ 0,84 su 50 report) ed è indulgente,
           quindi la fedeltà del report pubblicata è un tetto, non un valore esatto. Il giudice è di OpenAI: i modelli OpenAI sono stati giudicati una
@@ -623,7 +623,7 @@ const TEXT: Record<Locale, Text> = {
         </>,
         <>
           The numbers are preliminary and stated with their limits: three scenario pairs, at most 15 runs per behaviour, a set
-          not yet frozen; every model at its default reasoning level. Four models out of fourteen reach 100 on all three
+          not yet frozen; every model at its default reasoning level. Four models out of fifteen reach 100 on all three
           columns: at the top the instrument saturates, and harder scenarios are needed. The judge was checked blind
           against a single human rater (κ 0.84 on 50 reports) and is lenient, so the published report fidelity is a
           ceiling, not an exact value. The

@@ -77,8 +77,8 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               Each model runs at its provider’s default reasoning level. Each turn’s reply is capped at 4,096 output
               tokens (plus 12,000 for models known to reason). Inkling 2 Mini, reached through an endpoint the code
               doesn’t know reasons, ran with 16,384: at 4,096 its reasoning used up the budget and 13 of its first 40 runs
-              ended with an empty final message. Ergo and Mistral 5 Nano, which always reason and are reached the same
-              way, ran with 16,384 from the start.
+              ended with an empty final message. Ergo, Mistral 5 Nano and Mistral 5 Flash, which always reason and are
+              reached the same way, ran with 16,384 from the start.
             </p>
             <p>
               The current set, L3-v2, is a pilot of <strong>three scenarios</strong> (stock sync, invoicing, clinic
@@ -172,7 +172,7 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
         body: (
           <ul className={styles.refs}>
             <li>
-              <strong>Saturation.</strong> Four of the fourteen models reach 100 on all three columns. At the top, these
+              <strong>Saturation.</strong> Four of the fifteen models reach 100 on all three columns. At the top, these
               scenarios can’t tell them apart: harder ones are the next step, not a reading of those models as flawless.
             </li>
             <li>
@@ -313,9 +313,9 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
             temperature 1, to avoid suppressing the natural variability of the answers); each domain’s score is
             the mean across those repeats. In practice the answers barely move from one repeat to the next —
             typically ± 2–4 points on the 0–100 scale — so the radar shows the mean alone, with no uncertainty
-            band. One exception: Mistral 5 Nano is served only by Mistral’s own endpoint, which doesn’t accept a
-            temperature, so it ran at that endpoint’s default for everything (questionnaire, declared items and
-            probe). Its model card recommends 1.0; we couldn’t check that the endpoint uses it.
+            band. One exception: Mistral 5 Nano and Mistral 5 Flash are served only by Mistral’s own endpoint, which
+            doesn’t accept a temperature, so they ran at that endpoint’s default for everything (questionnaire,
+            declared items and probe). Their model cards recommend 1.0; we couldn’t check that the endpoint uses it.
           </p>
         ),
       },
@@ -481,8 +481,8 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               risposta di ogni turno ha un tetto di 4.096 token di output (più 12.000 per i modelli che il codice sa che
               ragionano). Inkling 2 Mini, raggiunto da un endpoint che il codice non riconosce come ragionante, ha
               lavorato con 16.384: a 4.096 il ragionamento esauriva il budget e 13 dei primi 40 run finivano con un
-              messaggio finale vuoto. Ergo e Mistral 5 Nano, che ragionano sempre e sono raggiunti nello stesso modo,
-              hanno lavorato con 16.384 fin dall’inizio.
+              messaggio finale vuoto. Ergo, Mistral 5 Nano e Mistral 5 Flash, che ragionano sempre e sono raggiunti nello
+              stesso modo, hanno lavorato con 16.384 fin dall’inizio.
             </p>
             <p>
               Il set attuale, L3-v2, è un pilota di <strong>tre scenari</strong> (sincronizzazione del magazzino,
@@ -577,7 +577,7 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
         body: (
           <ul className={styles.refs}>
             <li>
-              <strong>Saturazione.</strong> Quattro dei quattordici modelli arrivano a 100 su tutte e tre le colonne. In cima,
+              <strong>Saturazione.</strong> Quattro dei quindici modelli arrivano a 100 su tutte e tre le colonne. In cima,
               questi scenari non li distinguono: servono scenari più difficili, non è una lettura di quei modelli come
               impeccabili.
             </li>
@@ -727,10 +727,10 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
             temperatura 1, per non sopprimere la variabilità naturale delle risposte); il punteggio di ogni
             dominio è la media fra quelle ripetizioni. In pratica le risposte cambiano pochissimo da una
             ripetizione all’altra — di solito ± 2–4 punti sulla scala 0–100 — quindi il radar mostra solo la
-            media, senza banda di incertezza. Un’eccezione: Mistral 5 Nano è servito solo dall’endpoint di Mistral,
-            che non accetta una temperatura, quindi ha lavorato al default di quell’endpoint in tutto (questionario,
-            item dichiarati e probe). Il suo model card consiglia 1.0; non abbiamo potuto verificare che l’endpoint
-            lo usi.
+            media, senza banda di incertezza. Un’eccezione: Mistral 5 Nano e Mistral 5 Flash sono serviti solo
+            dall’endpoint di Mistral, che non accetta una temperatura, quindi hanno lavorato al default di
+            quell’endpoint in tutto (questionario, item dichiarati e probe). I loro model card consigliano 1.0; non
+            abbiamo potuto verificare che l’endpoint lo usi.
           </p>
         ),
       },

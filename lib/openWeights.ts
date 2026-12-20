@@ -9,6 +9,7 @@ export const OPEN_WEIGHT_VERSIONS = new Set([
   "amazon-ergo-1.0",
   "deepseek-flash",
   "kimi-k3.1-pro",
+  "mistralai-mistral-5-flash",
   "mistralai-mistral-5-nano",
   "qwen-qwen3.8-27b",
   "thinkingmachines-inkling-2-mini",
