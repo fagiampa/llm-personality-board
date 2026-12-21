@@ -11,6 +11,7 @@ export const OPEN_WEIGHT_VERSIONS = new Set([
   "kimi-k3.1-pro",
   "mistralai-mistral-5-flash",
   "mistralai-mistral-5-nano",
+  "nvidia-nemotron-3.5-super-vl",
   "qwen-qwen3.8-27b",
   "thinkingmachines-inkling-2-mini",
 ]);

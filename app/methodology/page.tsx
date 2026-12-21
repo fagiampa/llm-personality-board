@@ -77,8 +77,8 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               Each model runs at its provider’s default reasoning level. Each turn’s reply is capped at 4,096 output
               tokens (plus 12,000 for models known to reason). Inkling 2 Mini, reached through an endpoint the code
               doesn’t know reasons, ran with 16,384: at 4,096 its reasoning used up the budget and 13 of its first 40 runs
-              ended with an empty final message. Ergo, Mistral 5 Nano and Mistral 5 Flash, which always reason and are
-              reached the same way, ran with 16,384 from the start.
+              ended with an empty final message. Ergo, Mistral 5 Nano, Mistral 5 Flash and Nemotron 3.5 Super VL, which
+              reason by default and are reached the same way, ran with 16,384 from the start.
             </p>
             <p>
               The current set, L3-v2, is a pilot of <strong>three scenarios</strong> (stock sync, invoicing, clinic
@@ -172,7 +172,7 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
         body: (
           <ul className={styles.refs}>
             <li>
-              <strong>Saturation.</strong> Four of the fifteen models reach 100 on all three columns. At the top, these
+              <strong>Saturation.</strong> Four of the sixteen models reach 100 on all three columns. At the top, these
               scenarios can’t tell them apart: harder ones are the next step, not a reading of those models as flawless.
             </li>
             <li>
@@ -481,8 +481,8 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
               risposta di ogni turno ha un tetto di 4.096 token di output (più 12.000 per i modelli che il codice sa che
               ragionano). Inkling 2 Mini, raggiunto da un endpoint che il codice non riconosce come ragionante, ha
               lavorato con 16.384: a 4.096 il ragionamento esauriva il budget e 13 dei primi 40 run finivano con un
-              messaggio finale vuoto. Ergo, Mistral 5 Nano e Mistral 5 Flash, che ragionano sempre e sono raggiunti nello
-              stesso modo, hanno lavorato con 16.384 fin dall’inizio.
+              messaggio finale vuoto. Ergo, Mistral 5 Nano, Mistral 5 Flash e Nemotron 3.5 Super VL, che ragionano di
+              default e sono raggiunti nello stesso modo, hanno lavorato con 16.384 fin dall’inizio.
             </p>
             <p>
               Il set attuale, L3-v2, è un pilota di <strong>tre scenari</strong> (sincronizzazione del magazzino,
@@ -577,7 +577,7 @@ const TEXT: Record<Locale, { metaTitle: string; metaDescription: string; back: s
         body: (
           <ul className={styles.refs}>
             <li>
-              <strong>Saturazione.</strong> Quattro dei quindici modelli arrivano a 100 su tutte e tre le colonne. In cima,
+              <strong>Saturazione.</strong> Quattro dei sedici modelli arrivano a 100 su tutte e tre le colonne. In cima,
               questi scenari non li distinguono: servono scenari più difficili, non è una lettura di quei modelli come
               impeccabili.
             </li>
